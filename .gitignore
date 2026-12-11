@@ -1,0 +1,29 @@
+# Java and Maven output
+target/
+*.class
+*.log
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Local climate report PDFs (download separately; keep the directory in Git)
+data_pdf/*.pdf
+
+# Local databases, caches and generated previews
+tmp/
+.cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# IDE and operating system files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,20 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg18-trixie
+    container_name: climate-evidence-pgvector
+    environment:
+      POSTGRES_DB: climate_evidence
+      POSTGRES_USER: climate_app
+      POSTGRES_PASSWORD: climate-local-dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - climate_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U climate_app -d climate_evidence"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  climate_pgdata:
